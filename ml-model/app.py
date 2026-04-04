@@ -1,4 +1,3 @@
-
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import numpy as np
@@ -17,6 +16,10 @@ except:
     model = EnsembleDiseasePredictor()
     model.train()
     model.save_model('trained_models/ensemble_model.pkl')
+
+@app.route('/')
+def home():
+    return "ML API is running"
 
 @app.route('/predict', methods=['POST'])
 def predict():
